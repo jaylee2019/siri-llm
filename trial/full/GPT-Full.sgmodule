@@ -1,0 +1,15 @@
+#!name=Siri GPT 全功能版
+#!desc=OpenAI 直连。问答、撰写、视觉用 Luna，画图用 Sunburst。模型和功能已固定，密钥在设置 > 千问 > 反馈与申诉填写。请先停用旧模块。
+#!author=baby
+#!system=ios
+#!category=AI
+#!version=1.7.1
+#!date=2026-12-17 11:35:42
+
+[Script]
+JayGPT.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jaylee2019/siri-llm/46c12dc5ff5d3b24aff6f7c3542075b3fcbf7803/trial/full/request.js,requires-body=true,max-size=4194304,timeout=120,engine=webview
+JayGPT.image = type=http-request,pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jaylee2019/siri-llm/46c12dc5ff5d3b24aff6f7c3542075b3fcbf7803/trial/full/image.js,binary-body-mode=1,timeout=30,engine=webview
+JayGPT.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,script-path=https://raw.githubusercontent.com/jaylee2019/siri-llm/46c12dc5ff5d3b24aff6f7c3542075b3fcbf7803/trial/full/web.js,requires-body=true,max-size=262144,timeout=115,engine=webview
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
