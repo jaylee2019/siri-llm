@@ -1,0 +1,14 @@
+#!name=Siri GPT 试用
+#!desc=仅供 OpenAI 直连测试。默认接管 Siri 问答，关闭本地续聊、画图和账号名改写。写作与视觉默认仍由千问处理。请在设置 > 千问 > 反馈与申诉填写专用密钥。
+#!author=baby
+#!system=ios
+#!category=AI
+#!version=1.7.0
+#!date=2026-12-17 11:35:42
+
+[Script]
+SiriLLM.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jaylee2019/siri-llm/05248119fe36350a85993377f4f493adb76c0a72/trial/request.js,requires-body=true,max-size=4194304,timeout=120,engine=webview
+SiriLLM.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,script-path=https://raw.githubusercontent.com/jaylee2019/siri-llm/05248119fe36350a85993377f4f493adb76c0a72/trial/web.js,requires-body=true,max-size=262144,timeout=70,engine=webview
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com
